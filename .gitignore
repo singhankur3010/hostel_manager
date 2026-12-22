@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build output
+dist/
+build/
+
+# Uploaded tenant documents (ID proofs etc. - personal data)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local databases / backups
+*.sqlite
+*.sqlite3
+*.sql.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

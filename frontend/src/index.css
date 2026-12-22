@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #F2F4F1;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(27,36,54,0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: #1B2436;
+}
+
+::selection {
+  background: #C68A2E;
+  color: #fff;
+}
+
+/* Door-plate room card: a small physical plaque with corner rivets */
+.plate {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(27,36,54,0.06), 0 8px 20px -8px rgba(27,36,54,0.25);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.plate:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 0 rgba(27,36,54,0.08), 0 14px 28px -10px rgba(27,36,54,0.35);
+}
+
+.plate::before,
+.plate::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(27,36,54,0.18);
+}
+
+.plate::before { left: 8px; }
+.plate::after { right: 8px; }
+
+/* Hanging status tag on the plate */
+.tag-hook {
+  position: relative;
+}
+.tag-hook::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 6px;
+  background: rgba(27,36,54,0.25);
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-md border border-ink/15 bg-white px-3 py-2 text-sm text-ink placeholder:text-slate/50 focus:outline-none focus:ring-2 focus:ring-brass/60 focus:border-brass transition-shadow;
+  }
+  .input-error {
+    @apply border-rust focus:ring-rust/50 focus:border-rust;
+  }
+  .field-error {
+    @apply text-xs text-rust mt-1;
+  }
+  .btn-primary {
+    @apply bg-ink text-paper text-sm font-medium px-4 py-2 rounded-md hover:bg-ink/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+  .btn-ghost {
+    @apply text-sm font-medium px-4 py-2 rounded-md text-slate hover:bg-ink/5 transition-colors;
+  }
+  .btn-accent {
+    @apply bg-brass text-ink text-sm font-semibold px-4 py-2 rounded-md hover:brightness-95 disabled:opacity-50 disabled:cursor-not-allowed transition;
+  }
+  .btn-danger {
+    @apply text-sm font-medium px-4 py-2 rounded-md text-rust hover:bg-rust-light transition-colors;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate, .plate:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Meter sheet print styles - only the printable sheet is shown, everything
+   else (nav, buttons, app chrome) is hidden so "print" produces a clean doc */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+  }
+}
